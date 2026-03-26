@@ -1,3 +1,6 @@
+
+// cara 1 XMLHttpRequest
+
 // const req = new XMLHttpRequest(); 
 // let data;
  
@@ -15,7 +18,7 @@
 
 
 
-// cara 1 
+// cara 2 
 
 // fetch('https://swapi.dev/api/people/1')
 //     .then((res)=> {
@@ -43,22 +46,50 @@
 //     });  
 
 
-// cara 2 
 
-const loadPeople = async () => {
-    try{
-        const res = await fetch('https://swapi.dev/api/people/1');
-        const data = await res.json();
-        console.log(data);
+// const loadPeople = async () => {
+//     try{
+//         const res = await fetch('https://swapi.dev/api/people/1');
+//         const data = await res.json();
+//         console.log(data);
 
-        const res2 = await fetch('https://swapi.dev/api/people/2');
-        const data2 = await res2.json();
-        console.log(data2);
-    }catch(err){
-        console.log('error', err);
-        // alert('Error: endpoinnya salah goblok ');
-    }
+//         const res2 = await fetch('https://swapi.dev/api/people/2');
+//         const data2 = await res2.json();
+//         console.log(data2);
+//     }catch(err){
+//         console.log('error', err);
+//         // alert('Error: endpoinnya salah goblok ');
+//     }
     
 
+// };
+// loadPeople();
+
+
+// Axios 
+// library pihak ketiga untuk melakukan request HTTP
+
+// axios.get('https://swapi.dev/api/people/1').then((res) =>{
+//     console.log(res);
+//     if(res.status === 200){
+//         console.log('Data berhasil didapatkan');
+//     }
+// })
+// .catch((err) => {
+//     console.log(err);
+// });  
+
+
+const getPeople = async (id) => {
+    try{
+        const res = await axios.get(`https://swapi.dev/api/people/${id}`);
+        console.log(res.data);
+    }catch(error){
+        console.log(error);
+        console.log(error.message);
+        console.log(error.response.status);
+        console.log(error.response.data);
+    }
 };
-loadPeople();
+
+ 
