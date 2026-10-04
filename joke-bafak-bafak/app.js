@@ -4,7 +4,7 @@ const button = document.querySelector('button');
  
 const addJoke = async() => {
     const jokeText = await getJokes();
-    const newLI = document.createElement('LI');
+    const newLI = document.createElement('li');
     newLI.append(jokeText);
     jokes.append(newLI);
 };
